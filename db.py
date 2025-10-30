@@ -1,4 +1,5 @@
-from tortoise import Tortoise, models, fields
+from tortoise import Tortoise
+from tortoise import models, fields
 from dateutil import parser
 import asyncio
 from parser import infoRealEstate
@@ -22,9 +23,17 @@ class News(models.Model):
 class Project(models.Model):
     id = fields.IntField(pk=True)
     name = fields.CharField(max_length=255)
+    developer = fields.ForeignKeyField('models.Developer', related_name='projects')
 
     class Meta:
         table = "project"
+
+class Developer(models.Model):
+    id = fields.IntField(pk=True)
+    name = fields.CharField(max_length=255)
+
+    class Meta:
+        table = "developer"
 
 
 async def init_db():
@@ -33,6 +42,10 @@ async def init_db():
         modules={'models': ['__main__']}
     )
     await Tortoise.generate_schemas()
+
+words = ["konut", "konut projesi", "yeni proje", "yeni konut", "rezidans", "site", "toplu konut", "gayrimenkul", "emlak", "kentsel dönüşüm", "lansman", "proje lansmanı", "satışa çıktı", "satışa sunuldu", "satış başladı","satış başlangıcı", "ön satış", "ön talep", "ön kayıt", "ön rezervasyon", "topraktan satış", "topraktan sahip olma", "teslim tarihi", "teslim", "iskan alındı", "iskan", "ruhsat alındı", "ruhsat", "yapı ruhsatı", "imar", "fiyat listesi", "fiyatlar açıklandı", "kampanya", "indirim", "peşin", "peşinat", "taksit", "konut kredisi", "faiz oranı", "Emlak Konut", "TOKİ", "KİPTAŞ", "GYODER", "inşaat", "daire", "arsa", "bağımsız bölüm", "blok"]
+
+
 
 
 async def main():
@@ -43,18 +56,22 @@ async def main():
     existing_projects = await Project.all()
     projects= {project.name for project in existing_projects}
     for i in infoRealEstate():
-        if i.get("title") not in titles:
-            name_project=await get_name(i.get("title"))
-            if name_project not in projects:
-                prjct = await Project.create(name=name_project)
-                await News.create(
-                    title=i.get("title"),
-                    desc=i.get("description"),
-                    cont=i.get("content"),
-                    ts=parser.parse(i.get("time")),
-                    project=prjct,
-                    topic=await type_definition(i.get("description")+" "+i.get("content"))
-                )
+        if any(word in f"{i.get('title')} {i.get('description')} {i.get("content")}" for word in words):
+            if i.get("title") not in titles:
+                name_project=await get_name(i.get("title"))
+                if name_project not in projects:
+                   print(f"title = {i.get('title')} \n desc = {i.get('description')} \n cont= {i.get('content')}")
+                   print("#" * 50)
+
+                    # prjct = await Project.create(name=name_project)
+                    # await News.create(
+                    #     title=i.get("title"),
+                    #     desc=i.get("description"),
+                    #     cont=i.get("content"),
+                    #     ts=parser.parse(i.get("time")),
+                    #     project=prjct,
+                    #     topic=await type_definition(i.get("description")+" "+i.get("content"))
+                    # )
 
 
 
