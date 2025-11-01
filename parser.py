@@ -17,22 +17,22 @@ headers = {
 def infoRealEstate():
     dist_real_estate = []
     urls = ["https://yapigundem.com/feed/",
-            "https://emlakkulisi.com/rss",
-            "https://www.dunya.com/rss",
-            "https://www.sozcu.com.tr/feeds-rss-category-emlak",
-            "https://www.emlaknews.com.tr/feed/",
-            "https://www.emlaknews.com.tr/haberler/category/konut-projeleri/istanbul-konut-projeleri/feed/",
-            "https://www.emlakmetrekare.com/guncel-kampanyalar/feed",
-            "https://www.emlakmetrekare.com/guncel-projeler/feed",
-            "https://www.gayrimenkulhaber.com/feed/",
-            "https://www.yeniakit.com.tr/rss/haber/emlak",
-            "https://www.emlakhaberi.com/rss/son-eklenenler.xml",
-            "https://www.emlakhaberi.com/rss/emlak-haberleri.xml",
-            "https://www.emlakhaberi.com/rss/ekonomi-haberleri.xml",
-            "https://www.emlakhaberi.com/rss/sektorel-haberler.xml",
-            "https://www.emlakhaberi.com/rss/konut-projeleri.xml",
-            "https://www.emlakhaberi.com/rss/emlak-rehberi.xml",
-            "https://www.emlakhaberi.com/rss/toki-haberleri.xml"
+            # "https://emlakkulisi.com/rss",
+            # "https://www.dunya.com/rss",
+            # "https://www.sozcu.com.tr/feeds-rss-category-emlak",
+            # "https://www.emlaknews.com.tr/feed/",
+            # "https://www.emlaknews.com.tr/haberler/category/konut-projeleri/istanbul-konut-projeleri/feed/",
+            # "https://www.emlakmetrekare.com/guncel-kampanyalar/feed",
+            # "https://www.emlakmetrekare.com/guncel-projeler/feed",
+            # "https://www.gayrimenkulhaber.com/feed/",
+            # "https://www.yeniakit.com.tr/rss/haber/emlak",
+            # "https://www.emlakhaberi.com/rss/son-eklenenler.xml",
+            # "https://www.emlakhaberi.com/rss/emlak-haberleri.xml",
+            # "https://www.emlakhaberi.com/rss/ekonomi-haberleri.xml",
+            # "https://www.emlakhaberi.com/rss/sektorel-haberler.xml",
+            # "https://www.emlakhaberi.com/rss/konut-projeleri.xml",
+            # "https://www.emlakhaberi.com/rss/emlak-rehberi.xml",
+            # "https://www.emlakhaberi.com/rss/toki-haberleri.xml"
     ]
     for url in urls:
         response = requests.get(url, headers=headers)

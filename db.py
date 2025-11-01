@@ -43,8 +43,8 @@ async def init_db():
     )
     await Tortoise.generate_schemas()
 
-words = ["konut", "konut projesi", "yeni proje", "yeni konut", "rezidans", "site", "toplu konut", "gayrimenkul", "emlak", "kentsel dönüşüm", "lansman", "proje lansmanı", "satışa çıktı", "satışa sunuldu", "satış başladı","satış başlangıcı", "ön satış", "ön talep", "ön kayıt", "ön rezervasyon", "topraktan satış", "topraktan sahip olma", "teslim tarihi", "teslim", "iskan alındı", "iskan", "ruhsat alındı", "ruhsat", "yapı ruhsatı", "imar", "fiyat listesi", "fiyatlar açıklandı", "kampanya", "indirim", "peşin", "peşinat", "taksit", "konut kredisi", "faiz oranı", "Emlak Konut", "TOKİ", "KİPTAŞ", "GYODER", "inşaat", "daire", "arsa", "bağımsız bölüm", "blok"]
-
+words_plus = ["konut", "konut projesi", "yeni proje", "yeni konut", "rezidans", "site", "toplu konut", "gayrimenkul", "emlak", "kentsel dönüşüm", "lansman", "proje lansmanı", "satışa çıktı", "satışa sunuldu", "satış başladı","satış başlangıcı", "ön satış", "ön talep", "ön kayıt", "ön rezervasyon", "topraktan satış", "topraktan sahip olma", "teslim tarihi", "teslim", "iskan alındı", "iskan", "ruhsat alındı", "ruhsat", "yapı ruhsatı", "imar", "fiyat listesi", "fiyatlar açıklandı", "kampanya", "indirim", "peşin", "peşinat", "taksit", "konut kredisi", "faiz oranı", "Emlak Konut", "TOKİ", "KİPTAŞ", "GYODER", "inşaat", "daire", "arsa", "bağımsız bölüm", "blok"]
+words_minus = ["futbol", "maç", "derbi", "spor", "basketbol", "voleybol", "transfer", "gol", "e-spor", "dizi", "film", "sinema", "tiyatro", "magazin", "ünlü", "fenomen", "skandal", "dedikodu", "müzik", "konser", "festival", "kaza", "trafik kazası", "cinayet", "saldırı","angın", "deprem", "seçim", "parti", "siyaset", "miting", "kabine", "bakan", "cumhurbaşkanı", "meclis", "savaş","ordu","sınır", "turizm", "otel", "tatil", "uçak bileti", "seyahat", "gezi", "restoran","kafe", "yemek tarifi", "diyet","sağlık", "hastalık", "aşı", "eğitim", "sınav", "okul", "üniversite","teknoloji", "iPhone","Android","oyun", "borsa", "hava durumu", "meteoroloji", "trafik","kar","yağmur","ihale","belediye duyurusu", "canlı yayın", "foto galeri","video","izleyin"]
 
 
 
@@ -56,12 +56,14 @@ async def main():
     existing_projects = await Project.all()
     projects= {project.name for project in existing_projects}
     for i in infoRealEstate():
-        if any(word in f"{i.get('title')} {i.get('description')} {i.get("content")}" for word in words):
-            if i.get("title") not in titles:
-                name_project=await get_name(i.get("title"))
-                if name_project not in projects:
-                   print(f"title = {i.get('title')} \n desc = {i.get('description')} \n cont= {i.get('content')}")
-                   print("#" * 50)
+        if any(word in f"{i.get('title')} {i.get('description')} {i.get("content")}" for word in words_plus):
+            if not any(word in f"{i.get('title')} {i.get('description')} {i.get('content')}" for word in words_minus):
+                if i.get("title") not in titles:
+                    name_project=await get_name(i.get("title"))
+                    if name_project not in projects:
+                       print(f"title = {i.get('title')} \n desc = {i.get('description')} \n cont= {i.get('content')}")
+                       print("#" * 50)
+                       break
 
                     # prjct = await Project.create(name=name_project)
                     # await News.create(
